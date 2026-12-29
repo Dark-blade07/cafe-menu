@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Artsy Cafe</title>
+<link rel="stylesheet" href="components/base/base.css">
+<link rel="stylesheet" href="components/background/background.css">
+<link rel="stylesheet" href="components/header/header.css">
+<link rel="stylesheet" href="components/billing-page/billing-page.css">
+<link rel="stylesheet" href="components/billing-form/billing-form.css">
+<link rel="stylesheet" href="components/bill-summary/bill-summary.css">
+<link rel="stylesheet" href="components/receipt-modal/receipt-modal.css">
+<link rel="stylesheet" href="components/footer/footer.css">
+<link rel="stylesheet" href="components/cursor/cursor.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<svg class="doodles" aria-hidden="true">
+  <defs><pattern id="p" width="200" height="200" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="var(--line-art)" stroke-width="2" stroke-linecap="round">
+      <ellipse cx="35" cy="35" rx="13" ry="19" transform="rotate(35 35 35)"/><path d="M45 20C25 30 45 40 25 50"/>
+      <path d="M110 55q30-45 66 0l-12 5q-21-23-42 0zM131 36l5 14M156 36l-5 14"/>
+      <circle cx="55" cy="140" r="26"/><circle cx="55" cy="140" r="8"/>
+      <path d="M125 130h42v12a21 21 0 0 1-42 0zM167 135h6a8 8 0 0 1 0 16h-9M118 170h58M138 120q-7-8 0-15M152 120q-7-8 0-15"/>
+    </g>
+  </pattern></defs>
+  <rect width="100%" height="100%" fill="url(#p)"/>
+</svg>
+<div class="wrap" id="page">
+  <header>
+    <a class="back" href="menu.html">← Back to menu</a>
+    <div class="brand">☕ Artsy Cafe</div>
+    <span class="pill">CHECKOUT · SAMPLE</span>
+  </header>
+  <h1>Complete your order</h1>
+  <ul class="perks"><li>Pickup ready in ~10 min · SAMPLE</li><li>Secure mock checkout</li><li>Receipt generated instantly</li></ul>
+  <p class="pill" id="notice" hidden>Showing SAMPLE cart</p>
+  <main>
+    <section class="card" aria-label="Billing details">
+      <form id="form" novalidate>
+        <fieldset><legend>Order type</legend>
+          <div class="pills">
+            <label><input type="radio" name="type" value="Pickup" checked><span>Pickup</span></label>
+            <label><input type="radio" name="type" value="Dine-in"><span>Dine-in</span></label>
+            <label><input type="radio" name="type" value="Delivery"><span>Delivery</span></label>
+          </div>
+          <label class="field" id="table-row" hidden>Table # (optional)<input class="in" id="table" inputmode="numeric"></label>
+          <label class="field" id="street-row" hidden>Street address<input class="in" id="street" autocomplete="street-address"></label>
+        </fieldset>
+        <fieldset><legend>Your details</legend>
+          <label class="field">Full name<input class="in" id="name" autocomplete="name"></label>
+          <label class="field">Email for receipt<input class="in" id="email" type="email" autocomplete="email"></label>
+          <label class="field">Phone (optional)<input class="in" id="phone" type="tel" autocomplete="tel"></label>
+          <label class="field">Order notes<input class="in" id="notes" placeholder="Oat milk, extra hot"></label>
+        </fieldset>
+        <fieldset><legend>Payment method</legend>
+          <div class="pills">
+            <label><input type="radio" name="method" value="Card" checked><span>Card</span></label>
+            <label><input type="radio" name="method" value="UPI / Wallet"><span>UPI / Wallet</span></label>
+            <label><input type="radio" name="method" value="Pay at Counter" id="counter"><span>Pay at Counter</span></label>
+          </div>
+          <div data-pay="Card">
+            <label class="field">Card number (mock only, never a real card)<input class="in" id="card" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242"></label>
+            <div class="two">
+              <label class="field">Expiry<input class="in" id="expiry" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5"></label>
+              <label class="field">CVC<input class="in" id="cvc" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4"></label>
+            </div>
+          </div>
+          <div data-pay="UPI / Wallet" hidden>
+            <label class="field">UPI ID<input class="in" id="upi" placeholder="name@bank" autocomplete="off"></label>
+            <p class="ok" id="verified" hidden>✓ Format looks valid (SAMPLE)</p>
+          </div>
+          <p class="field" data-pay="Pay at Counter" hidden>Pay when you pick up your cup.</p>
+        </fieldset>
+        <label class="field">Promo code<input class="in" id="code" placeholder="COFFEE10"></label>
+        <button type="button" id="apply">Apply</button>
+        <p id="promo-msg" aria-live="polite"></p>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+    </section>
+    <aside class="card" aria-label="Order bill summary">
+      <h2 id="bill-title" tabindex="-1">Your bill</h2>
+      <p id="empty">Your bill is empty. <a href="menu.html">Return to menu</a></p>
+      <ul id="lines"></ul>
+      <fieldset><legend>Tip</legend>
+        <div class="pills">
+          <label><input type="radio" name="tip" value="0" checked><span>No tip</span></label>
+          <label><input type="radio" name="tip" value="10"><span>10%</span></label>
+          <label><input type="radio" name="tip" value="15"><span>15%</span></label>
+          <label><input type="radio" name="tip" value="20"><span>20%</span></label>
+        </div>
+      </fieldset>
+      <div id="sums" aria-live="polite"></div>
+      <button id="pay" type="submit" form="form"></button>
+    </aside>
+  </main>
+  <footer>Artsy Cafe · Handcrafted daily · SAMPLE billing preview</footer>
+</div>
+<div id="modal" hidden>
+  <div class="card receipt" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <h2 id="receipt-title" tabindex="-1"></h2>
+    <p id="meta"></p><p id="who"></p>
+    <ul id="items"></ul>
+    <div id="paid"></div>
+    <p>SAMPLE receipt. No payment was taken and no email was sent.</p>
+    <div class="actions"><button type="button" id="print">Print Receipt</button><a href="menu.html">Start New Order</a></div>
+  </div>
+</div>
+<script src="data/utils.js"></script>
+<script src="data/menu-data.js"></script>
+<script src="data/cart-store.js"></script>
+<script src="components/bill-summary/bill-summary.js"></script>
+<script src="components/billing-form/billing-form.js"></script>
+<script src="components/receipt-modal/receipt-modal.js"></script>
+</body>
+</html>

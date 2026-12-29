@@ -1,0 +1,5 @@
+:root{--line-art:rgba(240,211,181,.08);--radius-card:26px}
+body{line-height:1.55}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:24px 16px 48px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #f0d3b5;outline-offset:3px}

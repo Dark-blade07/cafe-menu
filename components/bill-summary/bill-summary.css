@@ -1,0 +1,9 @@
+aside.card{background:var(--cream-cart-grad)}
+#lines{list-style:none;margin-bottom:16px}
+#lines li{padding:10px 0;border-bottom:1px solid rgba(54,25,9,.18)}
+.qty{display:flex;align-items:center;gap:8px}
+.grand{font-size:1.35rem;font-weight:900}
+#pay{width:100%;min-height:54px;background:var(--accent-caramel);box-shadow:var(--glow-caramel)}
+@media (min-width:900px){
+  aside.card{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+}

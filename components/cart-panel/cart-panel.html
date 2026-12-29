@@ -1,0 +1,23 @@
+<aside class="cart-panel" id="cart" aria-label="Selected items">
+      <h2 id="cart-title" tabindex="-1">Selected Items</h2>
+      <div class="empty" id="empty">
+        <div class="emblem">
+          <svg width="68" height="68" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+            <path d="M20 37h40v12a20 20 0 0 1-40 0zM60 41h4a7 7 0 0 1 0 14h-6M18 77h44M32 29q-5-6 0-13M47 29q-5-6 0-13"/>
+          </svg>
+        </div>
+        <h3>Your cup is waiting</h3>
+        <p>Tap Add on any espresso, chilled brew, or pastry to start building your order.</p>
+        <div class="chips">
+          <button type="button" data-quick="caramel">+ Caramel Latte</button>
+          <button type="button" data-quick="cupcake">+ Cupcake</button>
+        </div>
+      </div>
+      <ul id="lines"></ul>
+      <div class="totals">
+        <div class="line"><span>Subtotal</span><span id="sub"></span></div>
+        <div class="line"><span>Tax (5% · SAMPLE)</span><span id="tax"></span></div>
+        <div class="line grand" aria-live="polite" aria-atomic="true"><span>Total</span><span id="total"></span></div>
+      </div>
+      <button class="order" id="order" type="button">Order Now</button>
+    </aside>

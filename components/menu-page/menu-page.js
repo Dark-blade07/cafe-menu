@@ -1,0 +1,2 @@
+loadCart();
+render();

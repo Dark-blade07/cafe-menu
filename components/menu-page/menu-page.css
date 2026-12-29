@@ -1,0 +1,17 @@
+.wrap{max-width:1220px;width:100%;margin:0 auto;padding:20px 16px 32px}
+a{color:inherit}
+button{font:700 .95rem var(--sans);cursor:pointer;min-height:44px;min-width:44px;border-radius:var(--radius-pill);border:2px solid transparent;padding:0 14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #f0d3b5;outline-offset:3px}
+.sample-note{display:inline-block;margin-bottom:14px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@keyframes fadeIn{from{opacity:0}}
+@media (max-width:859px){
+  .wrap{padding-bottom:96px}
+}
+@media (min-width:860px){
+  main{grid-template-columns:minmax(0,68fr) minmax(0,32fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}

@@ -1,0 +1,4 @@
+.toast{position:fixed;z-index:2;left:16px;right:16px;bottom:16px;max-width:520px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;
+  background:var(--bg-espresso-deep);border:2px solid var(--surface-cream);border-radius:16px;padding:10px 12px 10px 16px;box-shadow:var(--shadow)}
+.toast:empty{display:none}
+.toast button{min-width:44px;min-height:44px;border:0;border-radius:var(--radius-pill);background:var(--surface-cream);color:var(--ink-espresso);font:700 .9rem var(--sans);padding:0 14px;cursor:pointer}

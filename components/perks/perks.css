@@ -1,0 +1,9 @@
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;font-weight:900;margin-bottom:16px}
+.perks{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:14px;padding:12px 20px;
+  border:1px solid rgba(240,211,181,.28);border-radius:22px;background:rgba(240,211,181,.12);font-size:.92rem}
+h1{animation:fadeSlideUp var(--enter-dur) var(--enter-ease) 60ms backwards}
+.perks{animation:fadeSlideUp var(--enter-dur) var(--enter-ease) 100ms backwards}
+@media (min-width:700px){
+  .perks{flex-direction:row;justify-content:space-between;border-radius:var(--radius-pill)}
+  .perks li+li{border-left:1px solid rgba(240,211,181,.3);padding-left:16px}
+}

@@ -1,0 +1,2 @@
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:var(--space-lg);
+  padding-top:var(--space);border-top:1px solid rgba(240,211,181,.25);color:var(--ink-muted)}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artsy Cafe | Coffee Break</title>
+<link rel="stylesheet" href="components/base/base.css">
+<link rel="stylesheet" href="components/welcome-page/welcome-page.css">
+<link rel="stylesheet" href="components/background/background.css">
+<link rel="stylesheet" href="components/welcome-header/welcome-header.css">
+<link rel="stylesheet" href="components/hero/hero.css">
+<link rel="stylesheet" href="components/featured-cards/featured-cards.css">
+<link rel="stylesheet" href="components/welcome-footer/welcome-footer.css">
+<link rel="stylesheet" href="components/welcome-toast/welcome-toast.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<svg class="doodles" aria-hidden="true">
+  <defs><pattern id="p" width="200" height="200" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="var(--line-art)" stroke-width="2" stroke-linecap="round">
+      <ellipse cx="35" cy="35" rx="13" ry="19" transform="rotate(35 35 35)"/><path d="M45 20C25 30 45 40 25 50"/>
+      <path d="M110 55q30-45 66 0l-12 5q-21-23-42 0zM131 36l5 14M156 36l-5 14"/>
+      <circle cx="55" cy="140" r="26"/><circle cx="55" cy="140" r="8"/>
+      <path d="M125 130h42v12a21 21 0 0 1-42 0zM167 135h6a8 8 0 0 1 0 16h-9M118 170h58M138 120q-7-8 0-15M152 120q-7-8 0-15"/>
+    </g>
+  </pattern></defs>
+  <rect width="100%" height="100%" fill="url(#p)"/>
+</svg>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path class="steam" d="M15 14q-4-4 0-9M23 14q-4-4 0-9"/>
+        <path d="M7 19h25v8a12.5 12.5 0 0 1-25 0zM32 22h2a5 5 0 0 1 0 10h-4M7 42h27"/>
+      </svg>
+      Artsy Cafe
+    </div>
+    <p class="pill">Open daily · SAMPLE</p>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title"><span class="kicker">Coffee Break</span> <span class="accent">Start fresh.</span></h1>
+      <p class="tagline">Small-batch espresso, chilled brews, and warm bakery favorites—crafted to order and ready when you are.</p>
+      <div class="actions">
+        <a class="cta" href="menu.html" data-order>Get started <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link" id="to-preview" href="#preview">View today's menu</a>
+      </div>
+    </section>
+
+    <section id="preview" aria-labelledby="preview-title" tabindex="-1">
+      <h2 id="preview-title">Our new menu</h2>
+      <p class="note">SAMPLE preview items and prices</p>
+      <ul class="ribbons" aria-label="Categories"><li>Espresso</li><li>Ice Blended</li><li>Tea</li></ul>
+
+      <!-- INTEGRATION HOOK: replace these cards with dynamic featured menu data -->
+      <ul class="cards">
+        <li class="card"><article>
+          <div class="top">
+            <svg class="medal" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <path d="M24 37h34v12a17 17 0 0 1-34 0zM58 41h4a7 7 0 0 1 0 14h-6M22 72h40M35 29q-5-6 0-13M47 29q-5-6 0-13"/>
+            </svg>
+            <p class="price">$2.5</p>
+          </div>
+          <p class="cat">Espresso · SAMPLE</p>
+          <h3>CARAMEL LATTE</h3>
+          <p>Velvety espresso layered with house caramel and steamed milk.</p>
+        </article></li>
+
+        <li class="card"><article>
+          <div class="top">
+            <svg class="medal" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+              <path d="M26 50h36l-6 24H32zM38 52l2 20M50 52l-2 20M24 50c-2-10 10-10 12-12 0-9 16-9 16 0 4 2 14 3 12 12zM45 31q1-9 9-11"/>
+              <circle cx="44" cy="28" r="5" fill="#a86426"/>
+            </svg>
+            <p class="price">$3</p>
+          </div>
+          <p class="cat">Bakery · SAMPLE</p>
+          <h3>CUPCAKE</h3>
+          <p>Dark cocoa sponge topped with whipped cream swirl and cherry.</p>
+        </article></li>
+
+        <li class="card"><article>
+          <div class="top">
+            <svg class="medal" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="M28 27h32l-5 47H33zM30 43q8 6 15 0t13 0M48 27l8-15h8M35 52h10v10H35zM45 60l9-3 3 9-9 3z"/>
+            </svg>
+            <p class="price">$2.5</p>
+          </div>
+          <p class="cat">Ice Blended · SAMPLE</p>
+          <h3>HAZELNUT LATTE</h3>
+          <p>Chilled double shot poured over toasted hazelnut and cream.</p>
+        </article></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Handcrafted daily · SAMPLE storefront preview</p>
+    <a class="link" href="menu.html" data-order>Go to ordering →</a>
+  </footer>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="components/welcome-toast/welcome-toast.js"></script>
+<script src="components/hero/hero.js"></script>
+<script src="components/featured-cards/featured-cards.js"></script>
+<script src="components/welcome-header/welcome-header.js"></script>
+<script src="components/welcome-footer/welcome-footer.js"></script>
+<script src="components/background/background.js"></script>
+</body>
+</html>
