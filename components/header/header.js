@@ -1,3 +1,5 @@
-const WELCOME_URL = "index.html";
-const back = document.querySelector("a.back[href='index.html']");
-if (back) back.href = WELCOME_URL;
+const theme=document.getElementById('theme');
+function setTheme(t){document.documentElement.dataset.theme=t;theme.textContent=t==='dark'?'☀ Light':'☾ Dark';try{localStorage.setItem('theme',t)}catch(e){}}
+let saved='light';try{saved=localStorage.getItem('theme')||'light'}catch(e){}
+setTheme(saved);
+theme.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');

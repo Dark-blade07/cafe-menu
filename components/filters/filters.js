@@ -1,17 +1,3 @@
-const CATS = [...new Set(MENU.map(i => i.cat))];
-
-$("filters").innerHTML = ["All", ...CATS].map(c =>
-  `<button type="button" data-filter="${c}" aria-pressed="${c === "All"}">${c}</button>`).join("");
-
-document.addEventListener("click", e => {
-  const filter = e.target.closest("[data-filter]");
-  if (filter) {
-    const c = filter.dataset.filter;
-    document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b === filter));
-    document.querySelectorAll("[data-cat]").forEach(s => s.hidden = c !== "All" && s.dataset.cat !== c);
-    $("menu").classList.remove("replay");
-    void $("menu").offsetWidth; // restart the animation
-    $("menu").classList.add("replay");
-    return;
-  }
-});
+const cats=['All Items','Espresso','Ice Blended','Tea','Bakery'];let current=cats[0];
+function drawFilters(){document.getElementById('filters').innerHTML=cats.map(x=>`<button class="${x===current?'solid':''}">${x}</button>`).join('')}
+document.getElementById('filters').onclick=e=>{if(e.target.tagName==='BUTTON'){current=e.target.textContent;drawFilters();drawMenu()}};

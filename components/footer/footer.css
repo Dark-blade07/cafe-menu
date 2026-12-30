@@ -1,1 +1,1 @@
-footer{margin-top:40px;padding-top:16px;border-top:1px solid rgba(240,211,181,.25);text-align:center;color:var(--ink-muted);font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:16px;text-align:center;color:var(--muted)}

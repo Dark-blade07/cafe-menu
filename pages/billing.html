@@ -1,42 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checkout | Artsy Cafe</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Checkout | Artsy Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Cormorant+Garamond:ital,wght@1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="components/base/base.css">
-<link rel="stylesheet" href="components/background/background.css">
 <link rel="stylesheet" href="components/header/header.css">
-<link rel="stylesheet" href="components/billing-page/billing-page.css">
 <link rel="stylesheet" href="components/billing-form/billing-form.css">
-<link rel="stylesheet" href="components/bill-summary/bill-summary.css">
 <link rel="stylesheet" href="components/receipt-modal/receipt-modal.css">
 <link rel="stylesheet" href="components/footer/footer.css">
-<link rel="stylesheet" href="components/cursor/cursor.css">
-</head>
-<body>
-<!-- @background -->
-<div class="wrap" id="page">
-  <header>
-    <a class="back" href="menu.html">← Back to menu</a>
-    <div class="brand">☕ Artsy Cafe</div>
-    <span class="pill">CHECKOUT · SAMPLE</span>
-  </header>
-  <h1>Complete your order</h1>
-  <ul class="perks"><li>Pickup ready in ~10 min · SAMPLE</li><li>Secure mock checkout</li><li>Receipt generated instantly</li></ul>
-  <p class="pill" id="notice" hidden>Showing SAMPLE cart</p>
-  <main>
-    <!-- @billing-form -->
-    <!-- @bill-summary -->
-  </main>
-  <footer>Artsy Cafe · Handcrafted daily · SAMPLE billing preview</footer>
-</div>
+</head><body><div class="wrap">
+<!-- @billing-header -->
+<h1>Billing &amp; Checkout</h1>
+<p>Artsy Cafe Counter · Pickup ready in ~10 min · SAMPLE · <code>Order #AC-4082</code></p>
+<main class="checkout">
+<!-- @billing-form -->
+<!-- @bill-summary -->
+</main>
 <!-- @receipt-modal -->
-<script src="data/utils.js"></script>
+<!-- @footer -->
+</div>
 <script src="data/menu-data.js"></script>
+<script src="data/utils.js"></script>
 <script src="data/cart-store.js"></script>
-<script src="components/bill-summary/bill-summary.js"></script>
-<script src="components/billing-form/billing-form.js"></script>
+<script src="components/header/header.js"></script>
 <script src="components/receipt-modal/receipt-modal.js"></script>
-</body>
-</html>
+<script src="components/bill-summary/bill-summary.js"></script>
+</body></html>

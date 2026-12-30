@@ -1,1 +1,2 @@
-// featured-cards: no behaviour needed yet. Add it here.
+document.getElementById('featured').innerHTML=MENU.slice(0,3).map(m=>`<article class="card"><div class="row">${thumb(m)}<p class="price">${money(m.cents)}</p></div><h3>${m.name}</h3><p>${m.desc}</p><button class="solid" data-add="${m.id}">Quick Add</button></article>`).join('');
+document.getElementById('featured').onclick=e=>{const id=e.target.dataset.add;if(id){Cart.change(id,1);e.target.textContent='Added ✓'}};
